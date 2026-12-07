@@ -98,7 +98,10 @@ export function MentorChat() {
     if (!reply) {
       reply = fallbackMentorReply(content, context)
       mode = 'local'
-      setStatus(`${fallbackReason || 'AI service unavailable'} Using the local BODYVERSE rule-based mentor.`)
+      const fallbackNotice = /using|switched to/i.test(fallbackReason) && /local rule-based mentor/i.test(fallbackReason)
+        ? fallbackReason
+        : `${fallbackReason || 'AI service unavailable.'} Using the local BODYVERSE rule-based mentor.`
+      setStatus(fallbackNotice)
     }
     const mentorMessage: ChatMessage = { id: crypto.randomUUID(), role: 'assistant', content: reply, mode }
     setMessages((current) => [...current, mentorMessage].slice(-MAX_HISTORY))

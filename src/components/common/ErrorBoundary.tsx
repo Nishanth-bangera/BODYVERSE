@@ -20,8 +20,8 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
     return { hasError: true }
   }
 
-  componentDidCatch(_error: Error, _info: ErrorInfo) {
-    // Error UI is handled via fallback state without noisy console output.
+  componentDidCatch(error: Error, info: ErrorInfo) {
+    console.error(`[BODYVERSE] ${this.props.title ?? 'Page render failed'}`, error, info.componentStack)
   }
 
   handleReset = () => {
