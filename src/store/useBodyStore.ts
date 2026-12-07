@@ -81,7 +81,7 @@ interface BodyStore {
   input: LifestyleInput; result: DayResult; visualizationPreview: DayResult | null; visualizationLabel: string | null; selectedSystem: SystemId | null; profileName: string; simulationError: string | null; inputWarning: string | null
   profile: PersonalProfile; activityEntries: PhysicalActivity[]; foodEntries: FoodEntry[]; habits: LifestyleHabits; habitHistory: {date:string;habits:LifestyleHabits}[]; nutritionTargets: NutritionTargets
   setInput: (updates: Partial<LifestyleInput>) => void; loadDemoPersona: () => void; resetInputs: () => void; selectSystem: (id: SystemId | null) => void; dismissWarning: () => void; setVisualizationPreview: (result: DayResult | null, label?: string | null) => void
-  setProfile: (profile: PersonalProfile) => void; saveActivity: (activity: PhysicalActivity) => void; addFood: (entry: FoodEntry) => void; updateFood: (entry: FoodEntry) => void; deleteFood: (id: string) => void; setHabits: (habits: LifestyleHabits) => void; setNutritionTargets: (targets: NutritionTargets) => void; clearUserData: () => void
+  setProfile: (profile: PersonalProfile) => void; saveActivity: (activity: PhysicalActivity) => void; addFood: (entry: FoodEntry) => void; updateFood: (entry: FoodEntry) => void; deleteFood: (id: string) => void; setHabits: (habits: LifestyleHabits, date?: string) => void; setNutritionTargets: (targets: NutritionTargets) => void; clearUserData: () => void
 }
 function persist(state: BodyStore) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ profile: state.profile, activityEntries: state.activityEntries, foodEntries: state.foodEntries, habits: state.habits, habitHistory: state.habitHistory, nutritionTargets: state.nutritionTargets, input: state.input, selectedSystem: state.selectedSystem })) } catch { /* Storage can be unavailable or full; app remains usable in memory. */ } }
 function refresh(state: BodyStore, updates: Partial<BodyStore>): Partial<BodyStore> {
@@ -111,7 +111,7 @@ export const useBodyStore = create<BodyStore>((set) => ({
   addFood: (entry) => set((state) => refresh(state, { foodEntries: [...state.foodEntries, entry] })),
   updateFood: (entry) => set((state) => refresh(state, { foodEntries: state.foodEntries.map((item) => item.id === entry.id ? entry : item) })),
   deleteFood: (id) => set((state) => refresh(state, { foodEntries: state.foodEntries.filter((item) => item.id !== id) })),
-  setHabits: (habits) => set((state) => refresh(state, { habits, habitHistory: [...state.habitHistory.filter((entry) => entry.date !== today()), { date: today(), habits }].sort((a,b)=>a.date.localeCompare(b.date)) })),
+  setHabits: (habits, date = today()) => set((state) => refresh(state, { ...(date===today()?{habits}:{}), habitHistory: [...state.habitHistory.filter((entry) => entry.date !== date), { date, habits }].sort((a,b)=>a.date.localeCompare(b.date)) })),
   setNutritionTargets: (nutritionTargets) => set((state) => { const patch = { ...refresh(state, { nutritionTargets }), nutritionTargets }; persist({ ...state, ...patch }); return patch }),
   clearUserData: () => set((state) => { const input=DEFAULT_INPUT;const result=simulateDay(INITIAL_BODY_STATE,input);try { localStorage.removeItem(STORAGE_KEY) } catch { /* ignore unavailable storage */ } return { ...state, profile:emptyProfile,activityEntries:[],foodEntries:[],habits:emptyHabits,habitHistory:[],nutritionTargets:emptyTargets,input,result,profileName:'Balanced starting point',simulationError:null,inputWarning:null,visualizationPreview:null,visualizationLabel:null } }),
 }))
