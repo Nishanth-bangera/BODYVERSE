@@ -1737,3 +1737,51 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .check-label input { width: auto; accent-color: #70dbed; }
 .edit-chip { display: flex; align-items: center; gap: 8px; }
 @media (max-width: 700px) { .app-page { width: min(100% - 28px, 1240px); padding-top: 34px; } .app-nav { padding-inline: 12px; } .app-nav button { margin-left: 0; } .charts-grid { grid-template-columns: 1fr; } .chart-frame { height: 230px; } .diary-row { grid-template-columns: 1fr auto; } .diary-row button { grid-column: 2; } }
+
+/* BODYVERSE AI MENTOR */
+.mentor-launcher { position: fixed; z-index: 1001; right: 22px; bottom: 20px; display: inline-flex; align-items: center; gap: 9px; min-height: 48px; padding: 0 17px; border: 1px solid rgba(161,146,255,.55); border-radius: 999px; background: linear-gradient(120deg,#6151d8,#1889a6); color: #fff; box-shadow: 0 10px 38px rgba(35,28,107,.45); font-weight: 700; cursor: pointer; }
+.mentor-panel { position: fixed; z-index: 1000; right: 22px; bottom: 80px; display: flex; width: min(470px, calc(100vw - 32px)); height: min(720px, calc(100dvh - 112px)); flex-direction: column; overflow: hidden; border: 1px solid rgba(147,162,207,.25); border-radius: 20px; background: rgba(12,16,29,.97); color: #edf0fa; box-shadow: 0 24px 90px rgba(0,0,0,.55), 0 0 44px rgba(109,95,237,.16); backdrop-filter: blur(22px); }
+.mentor-header { display: flex; flex: 0 0 auto; align-items: center; gap: 9px; padding: 14px; border-bottom: 1px solid rgba(171,184,228,.13); }
+.mentor-brand-icon { display: grid; width: 38px; height: 38px; flex: 0 0 auto; place-items: center; border: 1px solid rgba(125,213,232,.28); border-radius: 12px; background: rgba(90,177,200,.13); color: #8ce0ed; }
+.mentor-heading { display: grid; min-width: 0; flex: 1; gap: 4px; }
+.mentor-heading strong { font-size: 12px; letter-spacing: .075em; }
+.mentor-heading span { color: #9ea8bf; font-size: 10px; }
+.mentor-header > button { display: grid; width: 31px; height: 31px; flex: 0 0 auto; place-items: center; border: 1px solid transparent; border-radius: 8px; background: transparent; color: #aab5c9; cursor: pointer; }
+.mentor-header > button:hover { border-color: rgba(171,184,228,.16); background: rgba(255,255,255,.06); color: white; }
+.mentor-privacy { display: flex; flex: 0 0 auto; align-items: flex-start; gap: 7px; padding: 9px 14px; background: rgba(100,114,165,.08); color: #aeb8cd; font-size: 10px; line-height: 1.45; }
+.mentor-privacy svg { flex: 0 0 auto; color: #9f91ff; }
+.mentor-quick-actions { display: flex; flex: 0 0 auto; gap: 7px; overflow-x: auto; padding: 10px 12px; border-bottom: 1px solid rgba(171,184,228,.1); scrollbar-width: thin; }
+.mentor-quick-actions button { flex: 0 0 auto; padding: 7px 10px; border: 1px solid rgba(148,155,213,.2); border-radius: 999px; background: rgba(107,96,197,.1); color: #c8c3ff; cursor: pointer; font-size: 10px; }
+.mentor-quick-actions button:hover:not(:disabled) { border-color: rgba(132,204,226,.5); background: rgba(89,178,199,.13); color: #a8e9f2; }
+.mentor-quick-actions button:disabled { opacity: .55; cursor: wait; }
+.mentor-messages { display: flex; min-height: 0; flex: 1; flex-direction: column; gap: 13px; overflow-y: auto; padding: 15px 13px; scroll-behavior: smooth; }
+.mentor-message { display: flex; align-items: flex-start; gap: 8px; max-width: 96%; }
+.mentor-message.user { align-self: flex-end; flex-direction: row-reverse; }
+.mentor-avatar { display: grid; width: 27px; height: 27px; flex: 0 0 auto; place-items: center; border: 1px solid rgba(158,147,255,.28); border-radius: 9px; background: rgba(117,101,222,.13); color: #c0b5ff; }
+.mentor-message.user .mentor-avatar { border-color: rgba(92,203,224,.25); background: rgba(75,165,193,.13); color: #8de3f0; }
+.mentor-message-body { min-width: 0; padding: 10px 11px; border: 1px solid rgba(171,184,228,.12); border-radius: 4px 13px 13px 13px; background: rgba(31,37,57,.78); }
+.mentor-message.user .mentor-message-body { border-color: rgba(91,183,209,.2); border-radius: 13px 4px 13px 13px; background: rgba(40,83,107,.33); }
+.mentor-message-meta { display: flex; align-items: center; gap: 7px; margin-bottom: 6px; color: #d8d9ea; font-size: 10px; font-weight: 700; }
+.mentor-message-meta span { color: #8c96ae; font-size: 9px; font-weight: 400; }
+.mentor-message-body p { margin: 0; color: #d2d7e5; font-size: 12px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.mentor-message-content { color: #d2d7e5; font-size: 12px; line-height: 1.58; overflow-wrap: anywhere; }
+.mentor-text-line { min-height: .55em; white-space: pre-wrap; }
+.mentor-list-line { display: grid; grid-template-columns: 14px minmax(0,1fr); gap: 4px; padding: 1px 0; }
+.mentor-list-line > span { color: #9f92ff; }
+.mentor-list-line strong, .mentor-text-line strong { color: #f0efff; }
+.mentor-copy { display: inline-flex; align-items: center; gap: 5px; margin-top: 8px; padding: 4px 0; border: 0; background: transparent; color: #929eb6; cursor: pointer; font-size: 10px; }
+.mentor-copy:hover { color: #b9acff; }
+.mentor-typing { display: flex; align-items: center; gap: 5px; padding: 5px 4px; color: #929eb6; font-size: 10px; }
+.mentor-typing i { width: 5px; height: 5px; border-radius: 50%; background: #a89aff; animation: mentor-pulse .9s ease-in-out infinite alternate; }
+.mentor-typing i:nth-child(2) { animation-delay: .2s; }.mentor-typing i:nth-child(3) { margin-right: 4px; animation-delay: .4s; }
+@keyframes mentor-pulse { from { opacity: .35; transform: translateY(0); } to { opacity: 1; transform: translateY(-3px); } }
+.mentor-status { flex: 0 0 auto; padding: 8px 12px; border-top: 1px solid rgba(255,190,129,.16); background: rgba(170,110,58,.1); color: #f2c99d; font-size: 10px; line-height: 1.4; }
+.mentor-composer { display: grid; flex: 0 0 auto; grid-template-columns: minmax(0,1fr) 42px; gap: 7px; padding: 10px 12px 9px; border-top: 1px solid rgba(171,184,228,.13); background: rgba(9,12,22,.82); }
+.mentor-composer textarea { min-height: 47px; max-height: 110px; resize: vertical; padding: 10px 11px; border: 1px solid rgba(171,184,228,.18); border-radius: 11px; outline: none; background: rgba(22,27,42,.9); color: #eef0fa; font: inherit; font-size: 12px; line-height: 1.45; }
+.mentor-composer textarea:focus { border-color: rgba(117,209,230,.58); }
+.mentor-composer textarea::placeholder { color: #76829b; }
+.mentor-composer > button { display: grid; width: 42px; height: 42px; place-self: start; place-items: center; border: 1px solid rgba(111,211,232,.32); border-radius: 11px; background: linear-gradient(135deg,rgba(105,89,210,.9),rgba(39,139,166,.85)); color: white; cursor: pointer; }
+.mentor-composer > button:disabled { opacity: .45; cursor: not-allowed; }
+.mentor-composer > small { grid-column: 1/-1; padding-left: 2px; color: #737f97; font-size: 9px; }
+@media (max-width: 600px) { .mentor-launcher { right: 12px; bottom: 12px; } .mentor-panel { inset: 8px 8px 70px; width: auto; height: auto; max-height: none; border-radius: 17px; } .mentor-header { padding: 11px; gap: 5px; } .mentor-heading span { max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .mentor-header > button { width: 29px; } }
+@media (prefers-color-scheme: light) { .mentor-panel { border-color: rgba(88,99,139,.22); background: rgba(247,249,255,.98); color: #25283b; box-shadow: 0 22px 80px rgba(39,45,78,.25); } .mentor-header, .mentor-quick-actions, .mentor-composer { border-color: rgba(82,95,139,.15); } .mentor-heading span, .mentor-privacy, .mentor-message-meta span { color: #5e6680; } .mentor-message-body { border-color: rgba(87,99,143,.16); background: #edf0f8; } .mentor-message.user .mentor-message-body { background: #e0f1f6; } .mentor-message-body p, .mentor-message-content { color: #30364c; } .mentor-list-line > span, .mentor-list-line strong, .mentor-text-line strong { color: #514a91; } .mentor-quick-actions button { border-color: rgba(102,94,186,.2); background: #eeedff; color: #524b94; } .mentor-privacy { background: #f0f1f8; } .mentor-composer { background: #f7f9ff; } .mentor-composer textarea { border-color: rgba(87,99,143,.23); background: white; color: #242a3d; } }

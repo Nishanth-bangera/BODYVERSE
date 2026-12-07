@@ -16,6 +16,7 @@ import { PersonalProfile } from './pages/Profile/PersonalProfile.tsx'
 import { ActivityPage } from './pages/Activity/ActivityPage.tsx'
 import { NutritionPage } from './pages/Nutrition/NutritionPage.tsx'
 import { HabitsPage } from './pages/Habits/HabitsPage.tsx'
+import { MentorChat } from './components/Mentor/MentorChat.tsx'
 
 const BodyScene = lazy(() => import('./components/Body3D/BodyScene'))
 
@@ -100,7 +101,7 @@ function App() {
 
       <nav className="app-nav" aria-label="Main navigation">{[['Overview','/'],['Personal Profile','/profile'],['Physical Activity','/activity'],['Food & Nutrition','/nutrition'],['Lifestyle Habits','/habits'],['Time Machine','/time-machine']].map(([name,path])=><a key={path} href={path} aria-current={route===path?'page':undefined} onClick={navigate(path)}>{name}</a>)}<button type="button" onClick={clearData}>Clear Data</button></nav>
 
-      {page ? <>{page}<footer className="footer"><span>BODYVERSE <i>© 2026</i></span><span className="wellness-note">A wellness simulation for learning and reflection — not medical advice.</span><span className="footer-mark">BUILT AROUND YOU ✳</span></footer></> : <>
+      {page ? <><ErrorBoundary key={route} title="This BODYVERSE page could not render" message="Retry the page. Your saved data remains in this browser." resetLabel="Retry">{page}</ErrorBoundary><footer className="footer"><span>BODYVERSE <i>© 2026</i></span><span className="wellness-note">A wellness simulation for learning and reflection — not medical advice.</span><span className="footer-mark">BUILT AROUND YOU ✳</span></footer></> : <>
 
       <section className="hero" id="top">
         <motion.div className="hero-copy" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.65 }}>
@@ -193,6 +194,7 @@ function App() {
         <span className="footer-mark">BUILT AROUND YOU <span>✳</span></span>
       </footer>
       </>}
+      <MentorChat />
     </main>
   )
 }
