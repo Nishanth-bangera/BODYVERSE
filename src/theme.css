@@ -1723,6 +1723,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .form-note, .empty-note { grid-column: 1/-1; color: #9ca8bd; font-size: 12px; }
 .meal-list { padding: 12px 0; border-top: 1px solid rgba(171,184,228,.1); }
 .meal-list h3 { color: #a8b3cb; font-size: 12px; text-transform: capitalize; }
+.diary-date { padding: 10px 0; border-top: 1px solid rgba(171,184,228,.14); }
+.diary-date > h3 { color: #83ddeb; font-size: 14px; }
+.meal-list h4 { margin: 12px 0 6px; color: #a8b3cb; font-size: 11px; text-transform: capitalize; }
 .diary-row { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 16px; padding: 10px 0; border-bottom: 1px solid rgba(171,184,228,.07); }
 .diary-row span { display: grid; gap: 4px; }
 .diary-row strong { color: #8de2ef; font-size: 13px; }
