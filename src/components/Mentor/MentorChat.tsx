@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { Bot, Check, Copy, MessageCircle, Plus, Send, Sparkles, Trash2, UserRound, X } from 'lucide-react'
+import { Bot, Check, Copy, Plus, Send, Sparkles, Trash2, UserRound, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { buildMentorContext } from '../../mentor/context.ts'
 import { fallbackMentorReply } from '../../mentor/fallback.ts'
 
@@ -108,12 +109,15 @@ export function MentorChat() {
     try { await navigator.clipboard.writeText(message.content); setCopiedId(message.id); window.setTimeout(() => setCopiedId(null), 1400) } catch { setStatus('Clipboard access is unavailable in this browser.') }
   }
 
-  return <>
-    <button className="mentor-launcher" type="button" onClick={() => setOpen((value) => !value)} aria-label={open ? 'Close AI Mentor' : 'Open AI Mentor'} aria-expanded={open}>
-      {open ? <X size={20} /> : <MessageCircle size={20} />}<span>{open ? 'Close' : 'AI Mentor'}</span>
+  const portalTarget = typeof document === 'undefined' ? null : document.body
+  if (!portalTarget) return null
+
+  return createPortal(<>
+    <button className="mentor-launcher" type="button" onClick={() => setOpen((value) => !value)} aria-label={open ? 'Close AI Mentor' : 'Open AI Mentor'} aria-expanded={open} aria-controls="bodyverse-mentor-panel" title="Talk to BODYVERSE AI Mentor">
+      {open ? <X size={23} /> : <Bot size={24} />}<span className="mentor-tooltip">Talk to BODYVERSE AI Mentor</span>
     </button>
     <AnimatePresence>
-      {open && <motion.aside className="mentor-panel" role="dialog" aria-modal="false" aria-label="BODYVERSE AI Mentor" initial={{ opacity: 0, y: 18, scale: .98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 16, scale: .98 }} transition={{ duration: .2 }}>
+      {open && <motion.aside id="bodyverse-mentor-panel" className="mentor-panel" role="dialog" aria-modal="false" aria-label="BODYVERSE AI Mentor" initial={{ opacity: 0, y: 18, scale: .98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 16, scale: .98 }} transition={{ duration: .2 }}>
         <header className="mentor-header"><div className="mentor-brand-icon"><Bot size={19}/></div><div className="mentor-heading"><strong>BODYVERSE AI MENTOR</strong><span>Your Personal Lifestyle Intelligence Assistant</span></div><button type="button" title="New conversation" aria-label="New conversation" onClick={newChat}><Plus size={17}/></button><button type="button" title="Clear conversation" aria-label="Clear conversation" onClick={clearChat}><Trash2 size={16}/></button><button type="button" title="Close chat" aria-label="Close chat" onClick={()=>setOpen(false)}><X size={17}/></button></header>
         <div className="mentor-privacy"><Sparkles size={13}/> Current simulation context is refreshed for each question. When configured, messages and this small snapshot are sent to Groq.</div>
         <div className="mentor-quick-actions" aria-label="Quick actions">{quickActions.map((item)=><button type="button" key={item.action} onClick={()=>void sendMessage(item.prompt,item.action)} disabled={sending}>{item.label}</button>)}</div>
@@ -122,5 +126,5 @@ export function MentorChat() {
         <form className="mentor-composer" onSubmit={(event)=>{event.preventDefault();void sendMessage(draft)}}><textarea ref={draftRef} maxLength={2000} rows={2} value={draft} onChange={(event)=>setDraft(event.target.value)} onKeyDown={(event)=>{if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();void sendMessage(draft)}}} placeholder="Ask about your BODYVERSE data…" aria-label="Message the AI Mentor" disabled={sending}/><button type="submit" aria-label="Send message" disabled={sending||!draft.trim()}><Send size={17}/></button><small>Enter to send · Shift+Enter for a new line</small></form>
       </motion.aside>}
     </AnimatePresence>
-  </>
+  </>, portalTarget)
 }
