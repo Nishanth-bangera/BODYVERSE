@@ -54,9 +54,14 @@ const systems = [
   { name: 'Whole body', icon: Dna, color: 'cyan' },
 ]
 
+const normalizeRoute = (pathname: string) => {
+  const normalized = pathname.replace(/\/+$/, '')
+  return normalized || '/'
+}
+
 function App() {
-  const [route, setRoute] = useState(window.location.pathname)
-  useEffect(() => { const sync = () => setRoute(window.location.pathname); window.addEventListener('popstate', sync); return () => window.removeEventListener('popstate', sync) }, [])
+  const [route, setRoute] = useState(() => normalizeRoute(window.location.pathname))
+  useEffect(() => { const sync = () => setRoute(normalizeRoute(window.location.pathname)); window.addEventListener('popstate', sync); return () => window.removeEventListener('popstate', sync) }, [])
   const result = useBodyStore((state) => state.result)
   const visualizationPreview = useBodyStore((state) => state.visualizationPreview)
   const visualizationLabel = useBodyStore((state) => state.visualizationLabel)
@@ -79,8 +84,9 @@ function App() {
   }
   const navigate = (path: string) => (event: MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault()
-    window.history.pushState(null, '', path)
-    setRoute(path)
+    const normalizedPath = normalizeRoute(path)
+    window.history.pushState(null, '', normalizedPath)
+    setRoute(normalizedPath)
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
   const clearData = () => { if (window.confirm('Clear saved profile, activity, food diary, habits, and targets from this browser?')) useBodyStore.getState().clearUserData() }
